@@ -16,7 +16,9 @@ def view_all_tickets():
     if not tickets:
         print("No tickets found.")
         return
-
+    
+    print("\n===== FIND ALL HELP DESK TICKETS BELOW =====")
+    
     for ticket in tickets:
         ticket_details = eval(ticket.strip())
         print(eval(ticket.strip()))

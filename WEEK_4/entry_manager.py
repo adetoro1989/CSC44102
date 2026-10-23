@@ -85,23 +85,23 @@ yscroll.grid(row=0, column=1, sticky=tk.N+tk.S)
 lb.configure(yscrollcommand=yscroll.set)
  
 # use entry to display or edit selection
-inpt = tk.Entry(root, width=50, bg='cyan')
+inpt = tk.Entry(root, width=50, bg='magenta')
 inpt.insert(0, '<Enter> updates, Add adds new entry')
 inpt.grid(row=1, column=0)
 # pressing return or left mouse dblclick updates edited line
 inpt.bind('<Return>', setList)
 inpt.bind('<Double-1>', setList)
 # button for sorting
-sortBtn = tk.Button(root, text='Sort', command=sortList, width=15)
+sortBtn = tk.Button(root, text='Sort Record', command=sortList, width=15)
 sortBtn.grid(row=2, column=0, sticky=tk.W)
 # button for saving
-saveBtn = tk.Button(root, text='Save', command=saveList, width=15)
+saveBtn = tk.Button(root, text='Update Record', command=saveList, width=15)
 saveBtn.grid(row=3, column=0, sticky=tk.W)
 # button to add
-addBtn = tk.Button(root, text='Add entry', command=addItem, width=15)
+addBtn = tk.Button(root, text='Add Record', command=addItem, width=15)
 addBtn.grid(row=2, column=0, sticky=tk.E)
 # button to delete
-delBtn = tk.Button(root, text='Delete Selected', command=deleteItem, width=15)
+delBtn = tk.Button(root, text='Delete Item Selected', command=deleteItem, width=15)
 delBtn.grid(row=3, column=0, sticky=tk.E)
 # load the listbox with data
 for item in slist:

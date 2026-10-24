@@ -10,7 +10,7 @@ def main():
         print("3. Search for a ticket by ID")
         print("4. Exit")
         
-        choice = input("Please select an option (1-4): ")
+        choice = input("Please select an option (1-4): ").strip()
         
         if choice == '1':
             create_ticket()
@@ -23,4 +23,5 @@ def main():
             break
         else:
             print("Invalid option. Please try again.")
-main()
+if __name__ == "__main__":
+    main()

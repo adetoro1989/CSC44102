@@ -19,7 +19,7 @@ def main():
         elif choice == '3':
             search_ticket()
         elif choice == '4':
-            print("Exiting the Help Desk Ticket System. Goodbye!")
+            print("Thank You for your time. Goodbye!!")
             break
         else:
             print("Invalid option. Please try again.")

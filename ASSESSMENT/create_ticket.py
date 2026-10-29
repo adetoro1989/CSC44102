@@ -5,7 +5,7 @@ import random as rn
 # The function then prints the ticket details and returns the dictionary.
 all_user_tickets = []
 def create_ticket():
-    #Create a fresh and empty dictionary to hold all ticket and equest information
+    #Create a fresh and empty dictionary to hold all ticket and IT service requests
     user_ticket = {}
     name = input("Please enter the name of ticket requester: ")
     dept = input("Please enter the department of ticket requester: ")

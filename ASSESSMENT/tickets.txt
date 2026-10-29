@@ -1,3 +1,3 @@
-{'Name': 'Olanrewaju', 'Department': 'Hornbeam', 'Issue': 'I cant login to SAP portal', 'Priority': 'medium', 'Ticket Number': 9450}
-{'Name': 'Leke', 'Department': 'Home', 'Issue': 'I cant seem to connect my PS5 to the internet', 'Priority': 'medium', 'Ticket Number': 7270}
-{'Name': 'Peculiar Ekenedilichukwu', 'Department': 'Optometry', 'Issue': 'I am not able to login and view the details of past appointment', 'Priority': 'high', 'Ticket Number': 3721}
+{'Name': 'Peculiar Ekenedilichukwu', 'Department': 'Optometry', 'Issue': 'I am not able to login and view the details of past appointment', 'Priority': 'high', 'Ticket Number': 3721, 'Ticket_Status': 'closed', 'Ticket_Response': 'I have updated. You should see the file now'}
+{'Name': 'Olanrewaju Adetoro', 'Department': 'Physics Department', 'Issue': 'I cant seem to see the update of all patient when i try to pull the data', 'Priority': 'high', 'Ticket Number': 8699}
+{'Name': 'Hannah Adekojo Ifeoluwa', 'Department': 'Public Health', 'Issue': 'I cant seem to print from my device over the network', 'Priority': 'medium', 'Ticket Number': 1652, 'Ticket_Status': 'Closed', 'Ticket_Response': 'hi hannah, this is an application issie. I have updated the group policy object on tour account. You should be able to print now. Let me know if you need anything else'}

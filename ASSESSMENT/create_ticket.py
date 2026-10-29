@@ -27,7 +27,7 @@ def create_ticket():
     #print(all_user_tickets)
     #print(f"Ticket details: {user_ticket}")
     return user_ticket
-create_ticket()
+#create_ticket()
 
 
 #print(f"All tickets: {all_user_tickets}")

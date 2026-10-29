@@ -4,7 +4,7 @@ import os
 # If found, it prints the ticket details; otherwise, it informs the user that the ticket was not found.
 def search_ticket():
     try:
-        ticket_ID = int(input("Please enter the ticket ID you want to view: "))
+        ticket_ID = input("Please enter the ticket ID you want to view: ")
     except ValueError:
         print("Invalid ticket ID. Please enter a valid integer.")
         return
@@ -19,4 +19,4 @@ def search_ticket():
                 print(f"Ticket details: {ticket}")
                 return
     print("No Ticket with this Ticket ID exists.")
-search_ticket()
+#search_ticket()

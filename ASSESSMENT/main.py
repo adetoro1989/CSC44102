@@ -3,6 +3,8 @@ from view_ticket import view_all_tickets
 from Search_ticket import search_ticket
 from Update_ticket import update_ticket
 
+# This is the landing page for the text-based application and the logic below (if-else) statement
+#Calls the function based on the choices made
 def main():
     while True:
         print("\n===== HELP DESK TICKET SYSTEM =====")
@@ -11,7 +13,9 @@ def main():
         print("3. Search for a ticket by ID")
         print("4. Update Existing Ticket")
         print("5. Exit")
-        
+
+        #For every of the choices made below, the functions from the modukes written will be called and any white spaces will be removed
+        #using the strip() function
         choice = input("Please select an option (1-5): ").strip()      
         if choice == '1':
             create_ticket()

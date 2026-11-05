@@ -9,6 +9,7 @@ def create_ticket():
     user_ticket = {}
     name = input("Please enter the name of ticket requester: ")
     dept = input("Please enter the department of ticket requester: ")
+    email = input("Please enter requester email address")
     issue = input("Please describe the issue you are experiencing: ")
     priority = input("Please enter the priority of ticket: ")
     ticket_number = rn.randint(1000, 9999)
@@ -17,6 +18,7 @@ def create_ticket():
         ticket_number = rn.randint(1000, 9999)
     user_ticket["Name"] = name
     user_ticket["Department"] = dept
+    user_ticket["Email Address"] = email
     user_ticket["Issue"] = issue
     user_ticket["Priority"] = priority
     user_ticket["Ticket Number"] = ticket_number

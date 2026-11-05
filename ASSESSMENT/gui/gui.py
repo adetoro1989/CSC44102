@@ -1,13 +1,210 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+import random as rn
+import ast
+import os
+
+# We need to write a function to generate random ticket number but will still check if the ticket
+#already exist before generating a new one
+def generate_ticket_number():
+
+    existing_tickets = []
+
+    file_path = "ASSESSMENT/tickets.txt"
+
+    if os.path.exists(file_path):
+
+        with open(file_path, "r") as file:
+
+            for line in file:
+                if line.strip():
+                    ticket = ast.literal_eval(line.strip())
+                    existing_tickets.append(ticket["Ticket Number"])
+
+    while True:
+
+        ticket_number = rn.randint(1000, 9999)
+
+        if ticket_number not in existing_tickets:
+            return ticket_number
 
 
 # --------------------------------------------------
 # WINDOW FUNCTIONS
 # --------------------------------------------------
+#This is the gui window for creating ticket after clicking on create ticket button on the landing page or dashboard
+def create_ticket_window(root):
+    ticket_window = tk.Toplevel(root)
+    ticket_window.title("Create New Ticket")
+    ticket_window.geometry("700x700")
+    ticket_window.configure(bg="#F4F6F9")
+    ticket_window.resizable(False, False) #This prevents the new window from resizing
 
-def create_ticket_window():
-    messagebox.showinfo("Create Ticket", "Create Ticket functionality will be implemented here.")
+    heading = tk.Label(
+        ticket_window,
+        text = "CREATE A NEW SUPPORT TICKET HERE",
+        font=("Arial", 19, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    form_frame = tk.Frame(
+        ticket_window,
+        bg="#F4F6F9"
+    )
+    form_frame.pack(padx=30, pady=10, fill="both")
+
+    #Define the label for the name of requester
+    name_label = tk.Label(
+    form_frame,
+    text="Requester's Name:",
+    font=("Arial", 11),
+    bg="#F4F6F9"
+)
+
+    name_label.pack(anchor="w", pady=(10, 5))
+
+    #Define the form field where users will enter thier name
+    name_entry = ttk.Entry(
+    form_frame,
+    width=50
+)
+    name_entry.pack(fill="x")
+
+    #Define Form label for Email
+    email_label = tk.Label(
+        form_frame,
+        text="Email of Requester:",
+        font=("Arial", 11),
+        bg="#F4F6F9"
+    )
+    email_label.pack(anchor="w", pady=(10, 5))
+    
+    #Define the form field where users will enter thier name
+    email_entry = ttk.Entry(
+    form_frame,
+    width=50
+    )
+    email_entry.pack(fill="x")
+
+    #Define the form field for department
+    dept_label = tk.Label(
+        form_frame,
+        text = "Department of Requester",
+        font = ("Arial", 11),
+        bg = "#F4F6F9"
+    )
+    dept_label.pack(anchor="w", pady=(10, 5))
+
+    dept_entry = ttk.Entry(
+        form_frame,
+        width = 50
+    )
+    dept_entry.pack(fill="x")
+
+    #Define the form for Issue experienced. which will be a text area
+    issue_label = tk.Label(
+        form_frame,
+        text = "Describe the Issue You are Experiencing",
+        font = ("Arial", 11),
+        bg = "#F4F6F9"
+    )
+    issue_label.pack(anchor="w", pady=(10, 5))
+
+    issue_entry = tk.Text(
+        form_frame,
+        width=50,
+        height = 15,
+        font=("Arial", 11),
+        wrap="word"
+    )
+    issue_entry.pack(fill="x", padx=10, pady=5)
+    #issue_entry.pack(fill="y")
+    priority_label = tk.Label(
+        form_frame,
+        text = "Choose the Priority of your ticket",
+        font=("Arial", 11),
+        bg="#F4F6F9"
+    )
+    priority_label.pack(anchor="w", pady=(10, 5))
+
+    priority_options = ["Low", "Medium", "high"]
+    priority_entry = ttk.Combobox(
+        form_frame,
+        values=priority_options,
+        state="readonly",
+        width = 47 
+    )
+    priority_entry.pack(pady=5, padx=10, fill="x")
+    priority_entry.set("Select Priority of ticket")
+
+    # Adding another frame or container for submit button, Close button and Clear Button
+
+    button_frame = tk.Frame(
+        form_frame,
+        bg="#F4F6F9"
+    )
+    button_frame.pack(pady=25)
+
+    # Grab or retrieve the information entered into the form fields and assign a variable to them so they can be
+    #written and saved to the text file.
+    name = name_entry.get()
+    email = email_entry.get()
+    dept = dept_entry.get()
+    issue = issue_entry.get("1.0", "end-1c")
+    priority = priority_entry.get()
+
+    #Create functions that defines the actions of the buttons within the Create ticket window
+    def clear_form():
+        name_entry.delete(0, tk.END)
+        dept_entry.delete(0, tk.END)
+        email_entry.delete(0, tk.END)
+        issue_entry.delete("1.0", tk.END)
+        priority_entry.set("")
+
+    def submit_ticket():
+        name = name_entry.get().strip()
+        email = email_entry.get().strip()
+        dept = dept_entry.get().strip()
+        issue = issue_entry.get("1.0", "end-1c").strip()
+        priority = priority_entry.get().strip
+
+        #We need to validate the form so people dont submit empty fields
+        if not name or not email or not dept or not issue or not priority:
+            messagebox.showwarning(
+                "Missing Information",
+                "Please complete all field as required",
+                parent=ticket_window
+            )
+            return
+        ticket_number = generate_ticket_number()
+
+        messagebox.showinfo(
+            "Ticket Created Successfully",
+            f"Your ticket has bee created sucessfully!\n"
+            f"Ticket number: {ticket_number}",
+            parent=ticket_window
+        )
+    # Submit Ticket button
+    ttk.Button(
+    button_frame,
+    text="Submit Ticket",
+    command=submit_ticket
+    ).pack(side="left", padx=5)
+
+    # Clear Form button
+    ttk.Button(
+    button_frame,
+    text="Clear Form",
+    command=clear_form
+    ).pack(side="left", padx=5)
+
+    # Close button
+    ttk.Button(
+    button_frame,
+    text="Close",
+    command=ticket_window.destroy
+    ).pack(side="left", padx=5)
+
 
 
 def view_tickets_window():
@@ -128,7 +325,7 @@ def main_window():
         sidebar,
         text="Create Ticket",
         style="Sidebar.TButton",
-        command=create_ticket_window
+        command=lambda: create_ticket_window(root)
     ).pack(pady=8, padx=15, fill="x")
 
     ttk.Button(

@@ -13,7 +13,7 @@ def main():
         print("3. Search for a ticket by ID")
         print("4. Update Existing Ticket")
         print("5. Exit")
-        #The while True block of cod keeps it running after the execution of previously selected choice
+        #The while True block of code keeps it running after the execution of previously selected choice
         #For every of the choices made below, the functions from the modukes written will be called and any white spaces will be removed
         #using the strip() function
         choice = input("Please select an option (1-5): ").strip()      

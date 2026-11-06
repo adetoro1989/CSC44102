@@ -1,32 +1,18 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-import random as rn
-import ast
-import os
+import sys
+from pathlib import Path
+#from save_ticket import gui_ticket_details
 
-# We need to write a function to generate random ticket number but will still check if the ticket
-#already exist before generating a new one
-def generate_ticket_number():
+# Locate the parent ASSESSMENT directory
+assessment_dir = Path(__file__).resolve().parent.parent
 
-    existing_tickets = []
+# Add it to Python's module search path
+sys.path.insert(0, str(assessment_dir))
 
-    file_path = "ASSESSMENT/tickets.txt"
+# Import the ticket-saving function
+from save_ticket import gui_ticket_details
 
-    if os.path.exists(file_path):
-
-        with open(file_path, "r") as file:
-
-            for line in file:
-                if line.strip():
-                    ticket = ast.literal_eval(line.strip())
-                    existing_tickets.append(ticket["Ticket Number"])
-
-    while True:
-
-        ticket_number = rn.randint(1000, 9999)
-
-        if ticket_number not in existing_tickets:
-            return ticket_number
 
 
 # --------------------------------------------------
@@ -166,7 +152,7 @@ def create_ticket_window(root):
         email = email_entry.get().strip()
         dept = dept_entry.get().strip()
         issue = issue_entry.get("1.0", "end-1c").strip()
-        priority = priority_entry.get().strip
+        priority = priority_entry.get().strip()
 
         #We need to validate the form so people dont submit empty fields
         if not name or not email or not dept or not issue or not priority:
@@ -176,14 +162,37 @@ def create_ticket_window(root):
                 parent=ticket_window
             )
             return
-        ticket_number = generate_ticket_number()
+        #ticket_number = generate_ticket_number()
 
-        messagebox.showinfo(
-            "Ticket Created Successfully",
-            f"Your ticket has bee created sucessfully!\n"
-            f"Ticket number: {ticket_number}",
-            parent=ticket_window
-        )
+        try:
+            user_ticket = gui_ticket_details(
+                name,
+                email,
+                dept,
+                issue,
+                priority
+            )
+
+            messagebox.showinfo(
+                "Ticket Created Successfully",
+                f"Your ticket has been created sucessfully!\n"
+                f"Ticket number: {user_ticket["Ticket Number"]}",
+                parent=ticket_window
+            )
+
+            clear_form()
+
+        except (OSError, ValueError, KeyError, SyntaxError) as error:
+
+            messagebox.showerror(
+                "ticket Creation Failed",
+                f"Unable to Create ticket: {error}",
+                parent=ticket_window
+            )
+    
+
+        # Lets write the generated ticket details to be saved
+
     # Submit Ticket button
     ttk.Button(
     button_frame,

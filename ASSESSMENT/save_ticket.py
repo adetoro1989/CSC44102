@@ -1,6 +1,6 @@
 import random as rn
 import ast
-from pathlib import path
+from pathlib import Path
 
 # We nned to create a function that will grab the details entered 
 # into the create ticket window in the GUI
@@ -8,7 +8,7 @@ from pathlib import path
 def gui_ticket_details(name, email, dept, issue, priority):
     
     # Lets locate the ticket.txt file to be sure its where we want it
-    file_path = path(__file__).resolve().parent / "ASSESSMENT" / "tickets.txt"
+    file_path = Path(__file__).resolve().parent / "tickets.txt"
 
     #Lets be sure the path exist
     file_path.parent.mkdir(parents=True, exist_ok=True)

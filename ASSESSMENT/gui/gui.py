@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import sys
 from pathlib import Path
-#from save_ticket import gui_ticket_details
+
 
 # Locate the parent ASSESSMENT directory
 assessment_dir = Path(__file__).resolve().parent.parent
@@ -12,7 +12,8 @@ sys.path.insert(0, str(assessment_dir))
 
 # Import the ticket-saving function
 from save_ticket import gui_ticket_details
-
+from search_gui import search_ticket_by_id #We will be using this function to search
+#for ticket by ID and return the result to the search ticket window in the GUI
 
 
 # --------------------------------------------------
@@ -221,11 +222,141 @@ def view_tickets_window():
 
 
 def update_ticket_window():
+    # Lets create a 
     messagebox.showinfo("Update Ticket", "Update Ticket functionality will be implemented here.")
 
 
-def search_ticket_window():
-    messagebox.showinfo("Search Ticket", "Search Ticket functionality will be implemented here.")
+def search_ticket_window(root):
+    #Lets create separate window for the search ticket window
+    search_window = tk.Toplevel(root)
+    search_window.title("Search for Helpdesk Ticket")
+    search_window.geometry("650x600")
+    search_window.configure(bg="#F4F6F9")
+    search_window.resizable(False, False) #This prevents the new window from resizing
+    #search_window.grab_set() #This prevents the user from interacting 
+    #with the main window while the search window is open
+    #search_window.transient(root) #This makes the search window always on top of the main window
+    #search_window.focus_set() #This sets the focus on the search window when it is opened
+
+    window_heading = tk.Label(
+        search_window,
+        text = "SEARCH FOR A HELP DESK TICKET",
+        font = ("Arial", 19, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    window_heading.pack(pady=(30, 10))
+
+    #Lets build a search frame to hold the search form and the search results
+    search_frame = tk.Frame(
+        search_window,
+        bg = "#F4F6F9"
+    )
+    search_frame.pack(padx=30, pady=10, fill="both")
+
+    #Lets create a label and entry to recieve ticket ID input from user
+
+    ticket_label = tk.Label(
+        search_frame,
+        text = "Enter the Ticket ID you want to search for",
+        font = ("Arial", 11),
+        bg = "#F4F6F9"
+    )
+    ticket_label.pack(anchor="w", pady=(10, 5))
+
+    ticketID_entry = ttk.Entry(
+        search_frame,
+        font=("Arial", 11)
+    )
+    ticketID_entry.pack(anchor="w", pady=(0, 10))
+
+    #lets bring up the result frame where the search result will be displayed after
+    #the user clicks on the search button
+    
+    result_frame = tk.LabelFrame(
+        search_window,
+        text = "Search Result",
+        font = ("Arial", 12, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9",
+        padx = 15,
+        pady = 15
+    )
+    result_frame.pack(pady=10, fill="both", expand=True)
+
+    result_label = tk.Label(
+        result_frame,
+        text = "Search Result will be displayed here",
+        font = ("Arial", 12),
+        fg = "#172B4D",
+        bg = "#F4F6F9",
+        justify = "left",
+        anchor = "nw"
+    )
+    result_label.pack(fill="both", expand=True)
+
+    #lets define a seacrh function that will be called when the user clicks on the search button
+    def search_ticket():
+        ticket_number = ticketID_entry.get().strip()
+        if not ticket_number:
+            messagebox.showwarning(
+                "Missing Information",
+                "Please enter a Ticket ID to search.",
+                parent=search_window
+            )
+            return
+
+        ticket = search_ticket_by_id(ticket_number)
+        if ticket:
+            result_text = (
+                f"Ticket Number: {ticket.get('Ticket Number', 'N/A')}\n"
+                f"Name: {ticket.get('Name', 'N/A')}\n"
+                f"Email: {ticket.get('Email', 'Not provided')}\n"
+                f"Department: {ticket.get('Department', 'N/A')}\n"
+                f"Issue: {ticket.get('Issue', 'N/A')}\n"
+                f"Priority: {ticket.get('Priority', 'N/A')}\n"
+                f"Status: {ticket.get('Ticket_Status', 'Open')}\n"
+                f"Response: {ticket.get('Ticket_Response', 'No response yet')}"
+            )
+        else:
+            result_text = "No Ticket with this Ticket ID exists."
+
+        result_label.config(text=result_text, fg="#172B4D")
+
+    #Lets create button frame which will house the search button and exit
+    #button for the search ticket window
+    button_frame = tk.Frame(
+        search_frame,
+        bg = "#F4F6F9"
+    )
+    button_frame.pack(pady=15)
+
+    #Creating a Search button
+    ttk.Button(
+        button_frame,
+        text = "Search Ticket",
+        command = search_ticket
+    ).pack(side="left", padx=5)
+
+    
+
+    #Creating a Clear button to clear the search result and the ticket ID entry field
+    def clear_search():
+        ticketID_entry.delete(0, tk.END)
+        result_label.config(text="Search Result will be displayed here", fg="#172B4D")
+    ttk.Button(
+        button_frame,
+        text = "Clear Search",
+        command = clear_search
+    ).pack(side="left", padx=5)
+
+    #Creating a Close button to close the search ticket window
+    ttk.Button(
+        button_frame,
+        text = "Close",
+        command = search_window.destroy
+    ).pack(side="left", padx=5)
+    
 
 
 # --------------------------------------------------
@@ -341,21 +472,21 @@ def main_window():
         sidebar,
         text="View All Tickets",
         style="Sidebar.TButton",
-        command=view_tickets_window
+        command=lambda: view_tickets_window(root)
     ).pack(pady=8, padx=15, fill="x")
 
     ttk.Button(
         sidebar,
         text="Update Ticket",
         style="Sidebar.TButton",
-        command=update_ticket_window
+        command=lambda: update_ticket_window(root)
     ).pack(pady=8, padx=15, fill="x")
 
     ttk.Button(
         sidebar,
         text="Search Ticket",
         style="Sidebar.TButton",
-        command=search_ticket_window
+        command=lambda: search_ticket_window(root)
     ).pack(pady=8, padx=15, fill="x")
 
     # Exit button

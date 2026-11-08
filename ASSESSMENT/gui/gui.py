@@ -14,7 +14,7 @@ sys.path.insert(0, str(assessment_dir))
 from save_ticket import gui_ticket_details
 from search_gui import search_ticket_by_id #We will be using this function to search
 #for ticket by ID and return the result to the search ticket window in the GUI
-
+from view_all_gui import view_all_gui #We will be using this function to view all tickets
 
 # --------------------------------------------------
 # WINDOW FUNCTIONS
@@ -217,11 +217,120 @@ def create_ticket_window(root):
 
 
 
-def view_tickets_window():
-    messagebox.showinfo("View Tickets", "View All Tickets functionality will be implemented here.")
+def view_tickets_window(root):
+    view_ticket_window = tk.Toplevel(root)
+    view_ticket_window.title("View All Helpdesk Tickets")
+    view_ticket_window.geometry("950x650")
+    view_ticket_window.configure(bg="#F4F6F9")
+    view_ticket_window.resizable(True, True)
+
+    heading = tk.Label(
+        view_ticket_window,
+        text = "ALL HELP DESK TICKETS",
+        font = ("Arial", 19, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    heading.pack(pady=30)
+
+    all_tickets = view_all_gui()
+
+    #Lets display total number of tickets already created in the ticket.txt file
+
+    total_label = tk.Label(
+        view_ticket_window,
+        text = f"Total Tickets Created: {len(all_tickets) if all_tickets else 0}",
+        font = ("Arial", 12, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    total_label.pack(anchor="w", padx=30, pady=10)
+
+    #lets create a frame to hold the tabular view of the tickets in the ticket.txt file. 
+    # We will use a treeview widget to display the tickets in a tabular format
+
+    #Lets display all tickets in a frame
+    ticket_frame = ttk.Frame(
+        view_ticket_window,)
+    ticket_frame.pack(padx=30, pady=10, fill="both", expand=True)
+
+    #Create and define table columns for the treeview widget to display the tickets in a tabular format
+    columns = ("Ticket Number", "Name", "Email", "Department", "Issue", "Priority", "Status", "Response")
+
+    ticket_table = ttk.Treeview(
+        ticket_frame,
+        columns=columns,
+        show="headings"
+    )
+
+    # Set column headings
+    for col in columns:
+        ticket_table.heading(col, text=col)
+
+    ticket_table.column("Ticket Number", width=100, anchor="center")
+    ticket_table.column("Name", width=150, anchor="w")
+    ticket_table.column("Email", width=200, anchor="w")
+    ticket_table.column("Department", width=150, anchor="w")
+    ticket_table.column("Issue", width=250, anchor="w")
+    ticket_table.column("Priority", width=100, anchor="center")
+    ticket_table.column("Status", width=100, anchor="center")
+    ticket_table.column("Response", width=250, anchor="w")
+
+    #lets create a vertical scrollbar for the treeview widget to display the tickets in a tabular format
+    scrollbar = ttk.Scrollbar(
+        ticket_frame,
+        orient="vertical",
+        command=ticket_table.yview
+    )
+    ticket_table.configure(yscrollcommand=scrollbar.set)
+
+    scrollbar_x = ttk.Scrollbar(
+        ticket_frame,
+        orient="horizontal",
+        command=ticket_table.xview
+    )
+    ticket_table.configure(xscrollcommand=scrollbar_x.set)
+
+    #Dispplay the table and scrollbar in the frame
+    ticket_table.pack(side="left", fill="both", expand=True)
+    scrollbar.pack(side="right", fill="y")
+    #scrollbar_x.pack(side="bottom", fill="x")
+
+    #Lets check whether ticket record exists and if it does, 
+    # we will display the tickets in the treeview widget in a tabular format
+    if not all_tickets:
+        messagebox.showinfo(
+            "No Tickets Found",
+            "No tickets have been created yet.",
+            parent=view_ticket_window
+        )
+    else:
+        for ticket in all_tickets:
+            ticket_table.insert(
+                "",
+                "end",
+                values=(
+                    ticket.get("Ticket Number", "N/A"),
+                    ticket.get("Name", "N/A"),
+                    ticket.get("Email", "Not provided"),
+                    ticket.get("Department", "N/A"),
+                    ticket.get("Issue", "N/A"),
+                    ticket.get("Priority", "N/A"),
+                    ticket.get("Ticket_Status", "Open"),
+                    ticket.get("Ticket_Response", "No response yet")
+                )
+            )
+
+    #Lets create a close button to close the view all tickets window
+    close_button = ttk.Button(
+        view_ticket_window,
+        text = "Close",
+        command = view_ticket_window.destroy
+    )
+    close_button.pack(pady=15)
 
 
-def update_ticket_window():
+def update_ticket_window(root):
     # Lets create a 
     messagebox.showinfo("Update Ticket", "Update Ticket functionality will be implemented here.")
 

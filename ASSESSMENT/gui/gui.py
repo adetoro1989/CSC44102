@@ -15,6 +15,8 @@ from save_ticket import gui_ticket_details
 from search_gui import search_ticket_by_id #We will be using this function to search
 #for ticket by ID and return the result to the search ticket window in the GUI
 from view_all_gui import view_all_gui #We will be using this function to view all tickets
+from update_ticket_gui import update_ticket #We will be using this function to update ticket in terms of status, response and other details. 
+#This function will be called when the user clicks on the update ticket button in the GUI
 
 # --------------------------------------------------
 # WINDOW FUNCTIONS
@@ -331,8 +333,291 @@ def view_tickets_window(root):
 
 
 def update_ticket_window(root):
-    # Lets create a 
-    messagebox.showinfo("Update Ticket", "Update Ticket functionality will be implemented here.")
+    # Lets create the update ticket window to allow users to update the status and response of a ticket
+    update_window = tk.Toplevel(root)
+    update_window.title("Update Helpdesk Ticket")
+    update_window.geometry("750x750")
+    update_window.configure(bg="#F4F6F9")
+    update_window.resizable(False, False) #This prevents the new window from resizing
+
+    #Lets bring the window to the front and set focus on it
+    update_window.grab_set() #This prevents the user from interacting with the main window while the update window is open
+    update_window.transient(root) #This makes the update window always on top of the main window
+    update_window.focus_set() #This sets the focus on the update window when it is opened
+
+
+    #Creating a windows heading for the update ticket window
+    window_heading = tk.Label(
+        update_window,
+        text = "UPDATE A HELP DESK TICKET",
+        font = ("Arial", 19, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    window_heading.pack(pady=(30, 10))
+
+    form_frame = tk.Frame(
+        update_window,
+        bg = "#F4F6F9"
+    )
+    form_frame.pack(padx=30, fill="both")
+
+    #Ticket ID label and entry field
+    ticket_label = tk.Label(
+        form_frame,
+        text = "Enter the Ticket ID you want to update",
+        font = ("Arial", 11),
+        bg = "#F4F6F9"
+    )
+    ticket_label.pack(anchor="w", pady=(10, 5))
+
+    #Ticket ID entry field
+    ticketID_entry = ttk.Entry(
+        form_frame,
+        font=("Arial", 11),
+        width=50
+    )
+    ticketID_entry.pack(anchor="w", pady=(0, 10))
+
+    #Frame for Displaying existing ticket details
+    details_frame = tk.LabelFrame(
+        form_frame,
+        text = "Existing Ticket Details",
+        font = ("Arial", 12, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9",
+        padx = 15,
+        pady = 15
+    )
+    details_frame.pack(pady=5, fill="x", expand=True)
+
+    #Ticket information label to display the existing ticket details after the user clicks on the search button
+    ticket_info_label = tk.Label(
+        details_frame,
+        text = "Existing Ticket Details will be displayed here",
+        font = ("Arial", 12),
+        fg = "#172B4D",
+        bg = "#F4F6F9",
+        justify = "left",
+        anchor = "nw",
+        wraplength=620
+    )
+    ticket_info_label.pack(fill="x")
+
+    #Lets create a variable to store the currently selected ticket
+
+    current_ticket = {"ticket": None}
+
+    #Lets create a frame for the editable ticket information
+
+    update_frame = tk.LabelFrame(
+        form_frame,
+        text = "Update Ticket Information",
+        font = ("Arial", 12, "bold"),
+        fg = "#172B4D",
+        bg = "#F4F6F9",
+        padx = 15,
+        pady = 15
+    )
+    update_frame.pack(pady=10, fill="x")
+
+    #Ticket status label
+    status_label = tk.Label(
+        update_frame,
+        text = "Ticket Status:",
+        font = ("Arial", 12),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    status_label.pack(anchor="w", pady=(5, 5))
+
+    # Ticket status dropdown menu
+    status_options = ["Open", "In Progress", "Resolved", "Closed"]
+    
+    #Ticket status entry field
+    status_entry = ttk.Combobox(
+        update_frame,
+        font=("Arial", 12),
+        width=50,
+        state="readonly",
+        values=status_options
+    )
+    status_entry.pack(anchor="w", pady=(0, 15))
+
+    #Ticket response label
+    response_label = tk.Label(
+        update_frame,
+        text = "Ticket Response:",
+        font = ("Arial", 12),
+        fg = "#172B4D",
+        bg = "#F4F6F9"
+    )
+    response_label.pack(anchor="w", pady=(5, 5))
+
+    #Ticket response entry field
+    response_entry = tk.Text(
+        update_frame,
+        font=("Arial", 12),
+        width=50,
+        height=5,
+        wrap="word"
+    )
+    response_entry.pack(fill="x", pady=(0, 10))
+
+    #lets define a function to find an existing ticket
+
+    def find_ticket():
+        ticket_number = ticketID_entry.get().strip()
+        if not ticket_number:
+            messagebox.showwarning(
+                "Missing Information",
+                "Please enter a Ticket ID to search.",
+                parent=update_window
+            )
+            return
+
+        ticket = search_ticket_by_id(ticket_number)
+        if ticket is None:
+            current_ticket["ticket"] = None
+
+            ticket_info_label.config(text="No Ticket with this Ticket ID exists.", fg="#DC2626")
+            status_entry.set("")
+            status_entry.config(state="normal")
+            status_entry.config(state="disabled")
+
+            response_entry.config(state="normal")
+            response_entry.delete("1.0", tk.END)
+            response_entry.config(state="disabled")
+
+            return
+
+        #Store the retrieved ticket in the current_ticket dictionary
+        current_ticket["ticket"] = ticket
+
+        #Display the existing ticket details in the ticket_info_label
+        ticket_info_text = (
+            f"Ticket Number: {ticket.get('Ticket Number', 'N/A')}\n"
+            f"Name: {ticket.get('Name', 'N/A')}\n"
+            f"Email: {ticket.get('Email', 'Not provided')}\n"
+            f"Department: {ticket.get('Department', 'N/A')}\n"
+            f"Issue: {ticket.get('Issue', 'N/A')}\n"
+            f"Priority: {ticket.get('Priority', 'N/A')}\n"
+            f"Status: {ticket.get('Ticket_Status', 'Open')}\n"
+        )
+        ticket_info_label.config(text=ticket_info_text, fg="#172B4D")
+
+        #Lets populate the editable fields with the existing ticket details
+        status_entry.set(ticket.get("Ticket_Status", "Open"))
+        status_entry.config(state="normal")
+
+        response_entry.config(state="normal")
+        response_entry.delete("1.0", tk.END)
+        response_entry.insert(tk.END, ticket.get("Ticket_Response", ""))
+
+    #Lets create a function to update the ticket information
+    def save_changes():
+        ticket = current_ticket.get("ticket")
+        if ticket is None:
+            messagebox.showwarning(
+                "No Ticket Selected",
+                "Please search for a ticket before attempting to update.",
+                parent=update_window
+            )
+            return
+
+        ticket_number = ticket.get("Ticket Number")
+        status = status_entry.get().strip()
+        response = response_entry.get("1.0", "end-1c").strip()
+
+        if not status:
+            messagebox.showwarning(
+                "Missing Information",
+                "Please select a status for the ticket.",
+                parent=update_window
+            )
+            return
+
+        try:
+            success, message = update_ticket(ticket_number, status, response)
+            if success:
+                messagebox.showinfo(
+                    "Ticket Updated Successfully",
+                    f"Ticket ID {ticket_number} has been updated successfully.",
+                    parent=update_window
+                )
+                # Optionally, you can clear the fields or reset the form after a successful update
+                ticketID_entry.delete(0, tk.END)
+                ticket_info_label.config(text="Existing Ticket Details will be displayed here", fg="#172B4D")
+                status_entry.set("")
+                response_entry.delete("1.0", tk.END)
+                current_ticket["ticket"] = None
+            else:
+                messagebox.showerror(
+                    "Update Failed",
+                    message,
+                    parent=update_window
+                )
+        except (OSError, ValueError, KeyError, SyntaxError) as error:
+            messagebox.showerror(
+                "Update Failed",
+                f"Unable to update ticket: {error}",
+                parent=update_window
+            )
+
+    #Lets define a function to clear the search result and the editable fields
+    def clear_fields():
+        ticketID_entry.delete(0, tk.END)
+        ticket_info_label.config(text="Existing Ticket Details will be displayed here", fg="#172B4D")
+        status_entry.set("")
+        response_entry.delete("1.0", tk.END)
+        current_ticket["ticket"] = None
+
+        status_entry.config(state="normal")
+        status_entry.config(state="disabled")
+        status_entry.set("")
+
+        response_entry.config(state="normal")
+        response_entry.delete("1.0", tk.END)
+        response_entry.config(state="disabled")
+
+    # Button frame
+    button_frame = tk.Frame(
+    form_frame,
+    bg="#F4F6F9"
+)
+    button_frame.pack(pady=15, side="bottom")
+
+    ttk.Button(
+        button_frame,
+        text = "Search Ticket",
+        command = find_ticket
+    ).pack(side="left", padx=5)
+
+    # Save Changes button
+    ttk.Button(
+    button_frame,
+    text="Save Changes",
+    command=save_changes
+    ).pack(side="left", padx=5)
+
+    # Clear button
+    ttk.Button(
+    button_frame,
+    text="Clear Form",
+    command=clear_fields
+    ).pack(side="left", padx=5)
+
+    # Close button
+    ttk.Button(
+    button_frame,
+    text="Close",
+    command=update_window.destroy
+    ).pack(side="left", padx=5)
+
+
+
+
+    #messagebox.showinfo("Update Ticket", "Update Ticket functionality will be implemented here.")
 
 
 def search_ticket_window(root):

@@ -12,7 +12,7 @@ def update_ticket():
         print("Invalid ticket ID. Please enter a valid integer.")
         return
 
-    if not os.path.exists("./ASSESSMENT/tickets.txt"):
+    if not os.path.exists("tickets.txt"):
         print("No tickets found.")
         return
 

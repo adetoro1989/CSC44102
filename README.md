@@ -73,8 +73,8 @@ sudo apt install python3-tk
 Clone the repository and enter the project directory:
 
 ```bash
-git clone https://github.com/adetoro1989/helpdesk_system.git
-cd helpdesk_system
+git clone https://github.com/adetoro1989/CSC44102.git
+cd ASSESSMENT
 ```
 
 Alternatively, download the repository ZIP and extract it.

@@ -203,4 +203,4 @@ Developed as a Python programming and help desk ticket-management project.
 
 ---
 
-**Repository:** [adetoro1989/helpdesk_system](https://github.com/adetoro1989/helpdesk_system)
+**Repository:** [adetoro1989/CSC44102](https://github.com/adetoro1989/CSC44102)

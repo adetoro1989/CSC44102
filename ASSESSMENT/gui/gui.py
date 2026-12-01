@@ -3,6 +3,8 @@ from tkinter import ttk, messagebox
 import sys
 from pathlib import Path
 
+#Generative Artificial Intelligence (GenAI), specifically OpenAI's ChatGPT, was used during the development of this project to support learning, review Python code, explain programming concepts and assist with helping to identify errors.
+#ChatGPT was also used to provide suggestions relating to the structure of the Tkinter graphical interface, file handling, modular programming, and the spell checks on the technical report.
 
 # Locate the parent ASSESSMENT directory
 assessment_dir = Path(__file__).resolve().parent.parent

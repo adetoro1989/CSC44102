@@ -3,6 +3,8 @@ from view_ticket import view_all_tickets
 from Search_ticket import search_ticket
 from Update_ticket import update_ticket
 
+#Generative Artificial Intelligence (GenAI), specifically OpenAI's ChatGPT, was used during the development of this project to support learning, review Python code, explain programming concepts and assist with helping to identify errors.
+#ChatGPT was also used to provide suggestions relating to the structure of the Tkinter graphical interface, file handling, modular programming, and the spell checks on the technical report.
 # This is the landing page for the text-based application and the logic below (if-else) statement
 #Calls the function based on the choices made
 def main():

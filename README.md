@@ -52,7 +52,6 @@ helpdesk_system/
         └── gui.py              # Main Tkinter dashboard and GUI windows
 ```
 
-> **Note:** Python filenames are case-sensitive on Linux. Keep `Search_ticket.py` and its import statements consistent.
 
 ## Getting Started
 
